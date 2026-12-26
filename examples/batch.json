@@ -1,0 +1,38 @@
+[
+  {
+    "id": "baseline",
+    "scenario": {
+      "sample_rate": 32,
+      "segments": [
+        {
+          "id": "a",
+          "frequency": 4,
+          "count": 32
+        },
+        {
+          "id": "b",
+          "frequency": 8,
+          "count": 32
+        }
+      ]
+    }
+  },
+  {
+    "id": "repeat",
+    "scenario": {
+      "sample_rate": 32,
+      "segments": [
+        {
+          "id": "a",
+          "frequency": 4,
+          "count": 32
+        },
+        {
+          "id": "b",
+          "frequency": 8,
+          "count": 32
+        }
+      ]
+    }
+  }
+]
