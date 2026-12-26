@@ -8,20 +8,25 @@ Time-domain sensor readings can hide periodic behaviour. This simulation shows h
 
 The frequency module calculates a discrete spectrum and dominant component. The independent diagnostics generates windowed sinusoidal samples, applies a Hann window and evaluates discrete Fourier bins, returning the peak frequency and power-weighted spectral centroid.
 
-```mermaid
-flowchart TD
-    A["Sample rate and waveform parameters"]
-    B["Calculate discrete spectrum"]
-    C["Window and analyze harmonic bins"]
-    D["Peak-frequency report"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
-```
+### Windowed frequency spectrum
 
-The two branches use the same input. `harmonic_diagnostics.py` contributes its own findings to the report assembled by `spectral_report.py`, so the results can be inspected side by side.
+The diagnostics generate a synthetic sinusoid, apply a Hann window and evaluate discrete Fourier bins for peak frequency and spectral centroid.
+
+```mermaid
+flowchart LR
+    A["Segment frequency, sample count and rate"] --> B["Generate sinusoid samples"]
+    B --> C{"Sample count and rate valid?"}
+    C -->|No| X["Reject invalid signal"]
+    C -->|Yes| D["Apply Hann window"]
+    D --> E["For each frequency bin compute cosine projection"]
+    D --> F["For each frequency bin compute sine projection"]
+    E --> G["Calculate spectral power"]
+    F --> G
+    G --> H["Select maximum-power frequency"]
+    G --> I["Compute power-weighted centroid"]
+    H --> J["Segment spectral diagnostics"]
+    I --> J
+```
 
 ## Getting started
 
